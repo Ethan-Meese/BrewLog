@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { coffees } from './Coffees';
 import { grinders } from './Grinders';
 import { brewLogs } from './BrewLogs';
+import { settings } from './Settings';
 
 
 let welcomeMessege:string[] = ["Welcome", "Goodmorning!", "Another day another coffee!", 
@@ -21,9 +22,12 @@ export default function Dashboard({navigation}: any) {
 
     const getAllCoffeeData = async () => {
     try{
+      //Get Coffee data from storage
       const coffeeJsonValue = await AsyncStorage.getItem('coffees');
       const grinderJsonValue = await AsyncStorage.getItem('grinders');
       const brewLogsJsonValue = await AsyncStorage.getItem('brewLogs');
+
+      //Set coffee data into their variables for easy access
 
       if (coffeeJsonValue !== null){
         const parsedCoffees = JSON.parse(coffeeJsonValue);
@@ -49,11 +53,34 @@ export default function Dashboard({navigation}: any) {
         if (parsedBrewLogs.length > 0){
           brewLogs.push(...parsedBrewLogs);
           console.log("Success!", parsedBrewLogs, brewLogs);
-        } 
+        }
       }
 
+
     } catch (e){
-      console.log(e);
+      console.error(e);
+    }
+  }
+
+  const getAllSettingsData = async () => {
+    try{
+
+      //Get settings data from storage
+      const isMetricJsonValue = await AsyncStorage.getItem('isMetric');
+      const brewBuddyJsonValue = await AsyncStorage.getItem('brewBuddy');
+
+      //Set the settings data to variables so that I dont have to load from storage every time I need to access the data
+
+        if (brewBuddyJsonValue !== null) {
+        settings.brewBuddy = JSON.parse(brewBuddyJsonValue);
+      }
+
+      if (isMetricJsonValue !== null) {
+        settings.isMetric = JSON.parse(isMetricJsonValue);
+      }
+    }
+    catch(e){
+      console.error(e);
     }
   }
 
@@ -68,6 +95,7 @@ export default function Dashboard({navigation}: any) {
   // This should load all coffee data at the start of the project
   useEffect(() => {
     getAllCoffeeData();
+    getAllSettingsData();
   }, []);
   
   return (

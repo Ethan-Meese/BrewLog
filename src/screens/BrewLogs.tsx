@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Button } from 'react-native';
 import { Brew } from './AddBrew';
+import { settings } from './Settings';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -102,7 +103,7 @@ export default function BrewLogs({navigation, route}: any) {
               )}
 
               {brew._waterTemp !== "" && (
-              <Text>Water Tempature: {brew._waterTemp}</Text>
+              <Text>Water Tempature: {brew._waterTemp}{settings.isMetric ? '°C' : '°F'}</Text>
               )}
 
               {brew._time !== "" && (
@@ -171,7 +172,7 @@ export default function BrewLogs({navigation, route}: any) {
                   )}
 
                   {brew._waterTemp !== "" && (
-                  <Text>Water Tempature: {brew._waterTemp}</Text>
+                  <Text>Water Tempature: {brew._waterTemp}{settings.isMetric ? '°C' : '°F'}</Text>
                   )}
 
                   {brew._time !== "" && (

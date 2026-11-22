@@ -6,6 +6,7 @@ import { grinders } from './Grinders';
 import { Grinder } from './AddGrinder';
 import { coffees } from './Coffees';
 import { Coffee } from './AddCoffee';
+import { settings } from './Settings';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -168,7 +169,7 @@ useFocusEffect(
         </>
       )}
 
-      <BrewInput label='Water Tempature' value={waterTemp} onChange={setWaterTemp} keyboardType='numeric' placeholder='Enter water tempature...'/>
+      <BrewInput label='Water Tempature' value={waterTemp} onChange={setWaterTemp} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water tempature °C...' : 'Enter water tempature °F...'}/>
 
       <BrewInput label='Brew Time' value={time} onChange={setTime} placeholder='Enter brew time...' />
 

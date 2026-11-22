@@ -1,14 +1,83 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, {useState} from 'react';
+import { View, Text, StyleSheet, Pressable, Button } from 'react-native';
 
-export default function Settings() {  // ✅ default export
+
+type Settings = {
+    brewBuddy: string;
+    isMetric: boolean;
+  }
+
+export const settings: Settings = {
+  brewBuddy: "CoffeeBean",
+  isMetric: true,
+};
+
+export default function Settings({navigation} : any) {
+
+  const [isMetric, setMetric] = useState(true);
+  const [brewBuddy, setBrewtbuddy] = useState("CoffeeBean");
+
+
+    const handleSettingsSave = async () => {
+    try{
+      settings.isMetric = isMetric;
+      const isMetricJsonValue = JSON.stringify(settings.isMetric);
+      await AsyncStorage.setItem('isMetric', isMetricJsonValue);
+
+      settings.brewBuddy = brewBuddy;
+      const brewBuddyJsonValue = JSON.stringify(settings.brewBuddy)
+      await AsyncStorage.setItem('brewBuddy', brewBuddyJsonValue);
+
+      console.log("Settings Updated.");
+      navigation.goBack();
+    }
+    catch(e){
+      console.error(e);
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      
+    <View style={styles.row}>
+      <Pressable
+        onPress={() => setMetric(true)} style={[styles.button, isMetric && styles.activeOn]}>
+          <Text style={[styles.label, isMetric && styles.activeLabel]}>Metric</Text>
+      </Pressable>
+
+      <Pressable onPress={() => setMetric(false)} style={[styles.button, !isMetric && styles.activeOff]}>
+        <Text style={[styles.label, !isMetric && styles.activeLabel]}>Imperial</Text>
+      </Pressable>
+
+      <Button title="Save Settings" onPress={handleSettingsSave}/>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  row: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  button: {
+    flex: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    backgroundColor: '#e5e7eb',
+    alignItems: 'center',
+  },
+  activeOn: {
+    backgroundColor: '#16a34a',
+  },
+  activeOff: {
+    backgroundColor: '#dc2626',
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#111827',
+  },
+  activeLabel: {
+    color: '#ffffff',
+  },
 });
