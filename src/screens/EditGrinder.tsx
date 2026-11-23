@@ -12,7 +12,7 @@ export default function EditGrinder({navigation, route}: any) {
     const newIndex = grinderToEdit._index;
   
     const handleGrinderEdit = () => {
-        var updatedGrinder = {
+        const updatedGrinder = {
         _grinderName: grinderName,
         _notes: notes,
         _index: newIndex

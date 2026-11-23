@@ -15,9 +15,8 @@ export const settings: Settings = {
 
 export default function Settings({navigation} : any) {
 
-  const [isMetric, setMetric] = useState(true);
-  const [brewBuddy, setBrewtbuddy] = useState("CoffeeBean");
-
+  const [isMetric, setMetric] = useState(settings.isMetric);
+  const [brewBuddy, setBrewtbuddy] = useState(settings.brewBuddy);
 
     const handleSettingsSave = async () => {
     try{

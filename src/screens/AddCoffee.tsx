@@ -24,7 +24,7 @@ export default function AddCoffee({navigation}: any) {
 
     const handleCoffeeSave = async () => {
         try{
-            var newCoffee = {
+            const newCoffee = {
             _coffeeName: coffeeName,
             _coffeeOrigin: coffeeOrigin,
             _coffeeRoast: coffeeRoast,

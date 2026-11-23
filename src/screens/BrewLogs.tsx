@@ -91,11 +91,11 @@ export default function BrewLogs({navigation, route}: any) {
 
 
               {brew._coffeeDose !== "" && (
-              <Text>Coffee Dose: {brew._coffeeDose}</Text>
+              <Text>Coffee Dose: {brew._coffeeDose}{settings.isMetric ? 'g' : 'oz'}</Text>
               )}
 
               {brew._water !== "" && (
-              <Text>Water Dose: {brew._water}</Text>
+              <Text>Water Dose: {brew._water}{settings.isMetric ? 'g' : 'fl oz'}</Text>
               )}
 
               {brew._ratio !== null && (
@@ -160,11 +160,11 @@ export default function BrewLogs({navigation, route}: any) {
 
 
                   {brew._coffeeDose !== "" && (
-                  <Text>Coffee Dose: {brew._coffeeDose}</Text>
+                  <Text>Coffee Dose: {brew._coffeeDose} {settings.isMetric ? 'g' : 'oz'}</Text>
                   )}
 
                   {brew._water !== "" && (
-                  <Text>Yield: {brew._water}</Text>
+                  <Text>Yield: {brew._water} {settings.isMetric ? 'g' : 'fl oz'}</Text>
                   )}
 
                   {brew._ratio !== null && (

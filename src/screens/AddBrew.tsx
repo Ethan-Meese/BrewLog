@@ -76,7 +76,7 @@ export default function AddBrew({navigation}: any) {
   const handleBrewSave = async () => {
     try{
 
-      var newBrew: Brew = {
+      const newBrew: Brew = {
         _brewMethod: brewMethod, 
         _coffee: selectedCoffee,
         _coffeeDose: coffeeDose,
@@ -152,24 +152,24 @@ useFocusEffect(
         )}
         
 
-      <BrewInput label='Coffee Dose' value={coffeeDose} onChange={setCoffeeDose} keyboardType='numeric' placeholder='Enter coffee dose...'/>
+      <BrewInput label={settings.isMetric ? 'Coffee Dose (g)' : 'Coffee Dose (oz)'} value={coffeeDose} onChange={setCoffeeDose} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter coffee dose (g)...' : 'Enter coffee dose (oz)...'}/>
 
 
       {brewMethod !== "Espresso" &&(
         <>
-          <BrewInput label='Water Amount' value={water} onChange={setWater} keyboardType='numeric' placeholder='Enter water amount...' />
+          <BrewInput label={settings.isMetric ? 'Water Amount (g)' : 'Water Amount (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water amount (g)...' : 'Enter water amount(fl oz)...'} />
           <Text>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and water to get the ratio"}</Text>
         </>
       )}
       
       {brewMethod === "Espresso" &&(
         <>
-        <BrewInput label='Espresso Yield' value={water} onChange={setWater} keyboardType='numeric' placeholder='Espresso yield...' />
+        <BrewInput label={settings.isMetric ? 'Espresso Yield (g)' : 'Espresso Yield (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Espresso yield (g)... ' : 'Espresso yield (fl oz)...'} />
         <Text>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and yield to get the ratio"}</Text>
         </>
       )}
 
-      <BrewInput label='Water Tempature' value={waterTemp} onChange={setWaterTemp} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water tempature °C...' : 'Enter water tempature °F...'}/>
+      <BrewInput label={settings.isMetric ? 'Water Tempature (°C)' : 'Water Tempature (°F)'} value={waterTemp} onChange={setWaterTemp} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water tempature °C...' : 'Enter water tempature °F...'}/>
 
       <BrewInput label='Brew Time' value={time} onChange={setTime} placeholder='Enter brew time...' />
 

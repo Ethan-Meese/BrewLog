@@ -15,7 +15,7 @@ export default function AddCoffee({navigation, route}: any) {
 
     const handleCoffeeEdit = () => {
 
-        var updatedCoffee = {
+        const updatedCoffee = {
         _coffeeName: coffeeName,
         _coffeeOrigin: coffeeOrigin,
         _coffeeRoast: coffeeRoast,

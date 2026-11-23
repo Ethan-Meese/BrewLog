@@ -21,7 +21,7 @@ export default function AddGrinder({navigation}: any) {
     const handleGrinderSave = async () => {
         
         try {
-            var newGrinder = {
+            const newGrinder = {
             _grinderName: grinderName,
             _notes: notes,
             _index: newIndex
