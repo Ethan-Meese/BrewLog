@@ -1,6 +1,6 @@
 import { useFocusEffect } from '@react-navigation/native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Button } from 'react-native';
+import { View, Text, StyleSheet, Button, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { coffees } from './Coffees';
 import { grinders } from './Grinders';
@@ -18,7 +18,8 @@ function getRandomNumber(): number{
 
 export default function Dashboard({navigation}: any) {
 
-    const [refresh, setRefresh] = useState(false);
+    const [brewBuddy, setBrewBuddy] = useState(settings.brewBuddy);
+    const [isLoading, setIsLoading] = useState(true);
 
     const getAllCoffeeData = async () => {
     try{
@@ -70,7 +71,6 @@ export default function Dashboard({navigation}: any) {
       const brewBuddyJsonValue = await AsyncStorage.getItem('brewBuddy');
 
       //Set the settings data to variables so that I dont have to load from storage every time I need to access the data
-
         if (brewBuddyJsonValue !== null) {
         settings.brewBuddy = JSON.parse(brewBuddyJsonValue);
       }
@@ -87,20 +87,67 @@ export default function Dashboard({navigation}: any) {
   
   useFocusEffect(
     useCallback(() => {
-      setRefresh(prev => !prev);
+      setBrewBuddy(settings.brewBuddy);
     }, [])
   );
 
 
-  // This should load all coffee data at the start of the project
   useEffect(() => {
-    getAllCoffeeData();
-    getAllSettingsData();
+    let isMounted = true;
+
+    const loadAppData = async () => {
+      try {
+        await Promise.all([
+          getAllSettingsData(),
+          getAllCoffeeData(),
+        ]);
+        if (isMounted) {
+          setBrewBuddy(settings.brewBuddy);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    void loadAppData();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
+
+  const renderBuddy = () => {
+      switch (brewBuddy) {
+        case "CoffeeBean":
+          return <Text>Coffee Bean</Text>
+        case "Espresso":
+          return <Text>Espresso Buddy</Text>
+        case "Cat":
+          return <Text>Cat Buddy</Text>
+        case "Dog":
+          return <Text>Dog Buddy</Text>
+        case "RedPanda":
+          return <Text>Red Panda Buddy</Text>
+        default:
+          return <Text>Buddy Unknown</Text>
+      }
+  }
+
+  if (isLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" />
+        <Text style={styles.loadingText}>Getting your coffee ready...</Text>
+      </View>
+    );
+  }
   
   return (
     <View style={styles.container}>
       <Text>{welcomeMessege[getRandomNumber()]}</Text>
+      <Text>{renderBuddy()}</Text>
       <Button title="Add Brew" onPress={() => navigation.navigate("Add Brew")}/>
       <Button title="Brew Logs" onPress={() => navigation.navigate("Brew Logs")}/>
       <Button title="Coffees" onPress={() => navigation.navigate("Coffees")}/>
@@ -114,6 +161,6 @@ export default function Dashboard({navigation}: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  loadingText: { marginTop: 12 },
 });
-
-// Save the brewlogs whenever I save the coffees or grinders.

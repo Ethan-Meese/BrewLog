@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Picker } from '@react-native-picker/picker';
 import React, {useState} from 'react';
-import { View, Text, StyleSheet, Pressable, Button } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Button} from 'react-native';
 
 
 type Settings = {
@@ -9,14 +10,14 @@ type Settings = {
   }
 
 export const settings: Settings = {
-  brewBuddy: "CoffeeBean",
+  brewBuddy: "",
   isMetric: true,
 };
 
 export default function Settings({navigation} : any) {
 
   const [isMetric, setMetric] = useState(settings.isMetric);
-  const [brewBuddy, setBrewtbuddy] = useState(settings.brewBuddy);
+  const [brewBuddy, setBrewBuddy] = useState(settings.brewBuddy);
 
     const handleSettingsSave = async () => {
     try{
@@ -46,6 +47,15 @@ export default function Settings({navigation} : any) {
       <Pressable onPress={() => setMetric(false)} style={[styles.button, !isMetric && styles.activeOff]}>
         <Text style={[styles.label, !isMetric && styles.activeLabel]}>Imperial</Text>
       </Pressable>
+
+      <Picker selectedValue={brewBuddy}
+        onValueChange={(itemValue) => setBrewBuddy(itemValue)} style={{width:"50%"}}>
+          <Picker.Item label="Coffee Bean" value="CoffeeBean"/>
+          <Picker.Item label="Espresso" value="Espresso"/>
+          <Picker.Item label="Cat" value="Cat"/>
+          <Picker.Item label="Dog" value="Dog"/>
+          <Picker.Item label="Red Panda" value="RedPanda"/>
+        </Picker>
 
       <Button title="Save Settings" onPress={handleSettingsSave}/>
     </View>
