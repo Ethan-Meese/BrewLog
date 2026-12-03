@@ -4,6 +4,9 @@ import { GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler
 import { Coffee } from './AddCoffee';
 import { useFocusEffect } from '@react-navigation/native';
 import { brewLogs } from './BrewLogs';
+import { styles } from '../styles';
+import AppText from '../components/AppText';
+import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export let coffees:Coffee[] = [];
@@ -78,34 +81,34 @@ export default function Coffees({navigation, route}: any) {
     <GestureHandlerRootView style={styles.container}>
       <ScrollView>
         
-        <Text>You have {coffeesArr.length} coffees</Text>
+        <AppText>You have {coffeesArr.length} coffees</AppText>
         {(coffeesArr.length > 0 || isEditing === true)&&(
           <>
-            <Button title={isEditing ? "Done" : "Edit Coffees"} onPress={() => setEditing(!isEditing)} />
+            <CustomButton title={isEditing ? "Done" : "Edit Coffees"} onPress={() => setEditing(!isEditing)} />
           </>
         )}
 
-        <Text></Text>
+        <AppText></AppText>
 
           {coffeesArr.map((coffee, index) => (
             <View key={index}>
-              <Text>Coffee Name: {coffee._coffeeName}</Text>
-              <Text>Coffee Origin: {coffee._coffeeOrigin !== "" ? coffee._coffeeOrigin : "N/A"}</Text> 
-              <Text>Coffee Roast: {coffee._coffeeRoast !== "" ? coffee._coffeeRoast : "N/A"} </Text>
-              <Text>Coffee Brand: {coffee._coffeeBrand !== "" ? coffee._coffeeBrand : "N/A"}</Text>
-              <Text>Notes: {coffee._notes !== "" ? coffee._notes : "N/A"}</Text>
+              <AppText>Coffee Name: {coffee._coffeeName}</AppText>
+              <AppText>Coffee Origin: {coffee._coffeeOrigin !== "" ? coffee._coffeeOrigin : "N/A"}</AppText> 
+              <AppText>Coffee Roast: {coffee._coffeeRoast !== "" ? coffee._coffeeRoast : "N/A"} </AppText>
+              <AppText>Coffee Brand: {coffee._coffeeBrand !== "" ? coffee._coffeeBrand : "N/A"}</AppText>
+              <AppText>Notes: {coffee._notes !== "" ? coffee._notes : "N/A"}</AppText>
               {isEditing && (
                 <>
-                  <Button title="Remove Coffee" onPress={ () => removeCoffee(coffee)}/>
-                  <Button title="Edit Coffee" onPress={ () => editCoffee(coffee)}/>
+                  <CustomButton title="Remove Coffee" onPress={ () => removeCoffee(coffee)}/>
+                  <CustomButton title="Edit Coffee" onPress={ () => editCoffee(coffee)}/>
                 </>
               )}
-              <Text></Text>
+              <AppText></AppText>
             </View>
           ))}
 
           {coffees.length > 0 && (
-            <Button title="Save" onPress={handleCoffeesUpdate}/>
+            <CustomButton title="Save" onPress={handleCoffeesUpdate}/>
           )}
 
       </ScrollView>
@@ -113,7 +116,3 @@ export default function Coffees({navigation, route}: any) {
     
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-});

@@ -4,6 +4,9 @@ import { GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler
 import { Grinder } from './AddGrinder';
 import { useFocusEffect } from '@react-navigation/native';
 import { brewLogs } from './BrewLogs';
+import { styles } from '../styles';
+import AppText from '../components/AppText';
+import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export let grinders:Grinder[] = [];
@@ -74,31 +77,31 @@ export default function Ginders({navigation, route}: any) {
   return (
     <GestureHandlerRootView style={styles.container}>
       <ScrollView>
-        <Text>You have {grindersArr.length} grinders!</Text>
+        <AppText>You have {grindersArr.length} grinders!</AppText>
         {(grindersArr.length > 0 || isEditing === true)&&(
           <>
-            <Button title={isEditing ? "Done" : "Edit Grinders"} onPress={() => setEditing(!isEditing)} />
+            <CustomButton title={isEditing ? "Done" : "Edit Grinders"} onPress={() => setEditing(!isEditing)} />
           </>
         )}
         
-        <Text></Text>
+        <AppText></AppText>
 
           {grindersArr.map((grinder, index) => (
             <View key={index}>
-              <Text>Grinder Name: {grinder._grinderName}</Text>
-              <Text>Notes: {grinder._notes !== "" ? grinder._notes : "N/A"}</Text>
+              <AppText>Grinder Name: {grinder._grinderName}</AppText>
+              <AppText>Notes: {grinder._notes !== "" ? grinder._notes : "N/A"}</AppText>
               {isEditing && (
                 <>
-                  <Button title="Remove Grinder" onPress={ () => removeGrinder(grinder)}/>
-                  <Button title="Edit Grinder" onPress={ () => editGrinder(grinder)}/>
+                  <CustomButton title="Remove Grinder" onPress={ () => removeGrinder(grinder)}/>
+                  <CustomButton title="Edit Grinder" onPress={ () => editGrinder(grinder)}/>
                 </>
               )}
-              <Text></Text>
+              <AppText></AppText>
             </View>
           ))}
 
           {grinders.length > 0 && (
-            <Button title="Save" onPress={handleGrindersUpdate}/>
+            <CustomButton title="Save" onPress={handleGrindersUpdate}/>
           )}
 
       </ScrollView>
@@ -106,7 +109,3 @@ export default function Ginders({navigation, route}: any) {
     
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-});

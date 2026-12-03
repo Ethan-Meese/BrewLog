@@ -1,6 +1,9 @@
 import React, {useState} from 'react';
 import { View, Text, StyleSheet, Button, TextInput} from 'react-native';
 import { grinders } from './Grinders';
+import { styles } from '../styles';
+import AppText from '../components/AppText';
+import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
@@ -42,24 +45,20 @@ export default function AddGrinder({navigation}: any) {
     return (
     <View style={styles.container}>
 
-        <Text>Grinder Name</Text>
+        <AppText>Grinder Name</AppText>
         <TextInput value={grinderName} onChangeText={setGrinderName} placeholder='Enter grinder name...' />
 
-        <Text></Text>
+        <AppText></AppText>
 
-        <Text>Notes</Text>
+        <AppText>Notes</AppText>
         <TextInput value={notes} onChangeText={setNotes} placeholder='Enter any notes...' />
 
         {grinderName !== "" ? (
-        <Button title='Save Grinder' onPress={handleGrinderSave}/>
+        <CustomButton title='Save Grinder' onPress={handleGrinderSave}/>
         ) : (
-            <Text>Please enter a grinder name</Text>
+            <AppText>Please enter a grinder name</AppText>
         )}
 
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-});

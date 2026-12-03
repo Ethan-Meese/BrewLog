@@ -2,6 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import React, {useState} from 'react';
 import { View, Text, StyleSheet, Pressable, Button} from 'react-native';
+import CustomButton from '../components/CustomButton';
+import { styles } from '../styles';
+import AppText from '../components/AppText';
 
 
 type Settings = {
@@ -38,14 +41,14 @@ export default function Settings({navigation} : any) {
   };
 
   return (
-    <View style={styles.row}>
+    <View style={styles.container}>
       <Pressable
-        onPress={() => setMetric(true)} style={[styles.button, isMetric && styles.activeOn]}>
-          <Text style={[styles.label, isMetric && styles.activeLabel]}>Metric</Text>
+        onPress={() => setMetric(true)} style={[styles2.button, isMetric && styles2.activeOn]}>
+          <AppText style={[styles2.label, isMetric && styles2.activeLabel]}>Metric</AppText>
       </Pressable>
 
-      <Pressable onPress={() => setMetric(false)} style={[styles.button, !isMetric && styles.activeOff]}>
-        <Text style={[styles.label, !isMetric && styles.activeLabel]}>Imperial</Text>
+      <Pressable onPress={() => setMetric(false)} style={[styles2.button, !isMetric && styles2.activeOff]}>
+        <AppText style={[styles2.label, !isMetric && styles2.activeLabel]}>Imperial</AppText>
       </Pressable>
 
       <Picker selectedValue={brewBuddy}
@@ -57,14 +60,14 @@ export default function Settings({navigation} : any) {
           <Picker.Item label="Red Panda" value="RedPanda"/>
         </Picker>
 
-      <Button title="Save Settings" onPress={handleSettingsSave}/>
+      <CustomButton title="Save Settings" onPress={handleSettingsSave}/>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const styles2 = StyleSheet.create({
   row: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     gap: 10,
   },
   button: {

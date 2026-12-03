@@ -7,6 +7,10 @@ import { Grinder } from './AddGrinder';
 import { coffees } from './Coffees';
 import { Coffee } from './AddCoffee';
 import { settings } from './Settings';
+import { styles } from '../styles';
+import BrewInput from '../components/BrewInput';
+import AppText from '../components/AppText';
+import CustomButton from '../components/CustomButton';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -31,21 +35,6 @@ export type BrewInputProps = {
   placeholder?: string;
   keyboardType?: "default" | "numeric";
 };
-
-function BrewInput({label, value, onChange, placeholder, keyboardType = "default"}: BrewInputProps){
-  return(
-    <View>
-      <Text>{label}</Text>
-      <TextInput
-      value={value}
-      onChangeText={onChange}
-      placeholder={placeholder}
-      keyboardType={keyboardType}
-      returnKeyType='done'
-      />
-    </View>
-  );
-}
 
 
 export default function AddBrew({navigation}: any) {
@@ -113,10 +102,10 @@ useFocusEffect(
   return (
     <ScrollView contentContainerStyle={styles.container}>
 
-      <Text>Brew Method</Text> 
+      <AppText>Brew Method</AppText> 
 
         <Picker selectedValue={brewMethod}
-        onValueChange={(itemValue) => setBrewMethod(itemValue)} style={{width:"50%"}}>
+        onValueChange={(itemValue) => setBrewMethod(itemValue)} style={styles.pickerContainer} itemStyle={styles.textPrimary}>
           <Picker.Item label="Espresso" value="Espresso"/>
           <Picker.Item label="Pour-Over" value="Pour-Over"/>
           <Picker.Item label="Drip" value="Drip"/>
@@ -132,7 +121,7 @@ useFocusEffect(
         <Picker
           selectedValue={coffeeIndex}
           onValueChange={(itemValue) => setCoffeeIndex(itemValue)}
-          style={{ width: "50%" }}
+          style={styles.pickerContainer} itemStyle={styles.textPrimary}
         >
           {coffees.map((coffee, index) => (
             <Picker.Item
@@ -144,11 +133,11 @@ useFocusEffect(
 
         {coffees.length === 0 ? (
           <>  
-          <Text>Please add a coffee!</Text>
-          <Button title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
+          <AppText>Please add a coffee!</AppText>
+          <CustomButton title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
           </>
         ) : (
-          <Button title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
+          <CustomButton title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
         )}
         
 
@@ -158,14 +147,14 @@ useFocusEffect(
       {brewMethod !== "Espresso" &&(
         <>
           <BrewInput label={settings.isMetric ? 'Water Amount (g)' : 'Water Amount (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water amount (g)...' : 'Enter water amount(fl oz)...'} />
-          <Text>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and water to get the ratio"}</Text>
+          <AppText>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and water to get the ratio"}</AppText>
         </>
       )}
       
       {brewMethod === "Espresso" &&(
         <>
         <BrewInput label={settings.isMetric ? 'Espresso Yield (g)' : 'Espresso Yield (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Espresso yield (g)... ' : 'Espresso yield (fl oz)...'} />
-        <Text>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and yield to get the ratio"}</Text>
+        <AppText>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and yield to get the ratio"}</AppText>
         </>
       )}
 
@@ -177,7 +166,7 @@ useFocusEffect(
         <Picker
             selectedValue={grinderIndex}
             onValueChange={(itemValue) => setGrinderIndex(itemValue)}
-            style={{ width: "50%" }}>
+            style={styles.pickerContainer} itemStyle={styles.textPrimary}>
             {grinders.map((grinder, index) => (
               <Picker.Item
                 key={index}
@@ -188,11 +177,11 @@ useFocusEffect(
 
         {grinders.length === 0 ? (
         <>  
-        <Text>Please add a grinder!</Text>
-        <Button title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
+        <AppText>Please add a grinder!</AppText>
+        <CustomButton title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
         </>
       ) : (
-        <Button title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
+        <CustomButton title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
       )}
 
       <BrewInput label='Grind Size' value={grindSize} onChange={setGrindSize} keyboardType='numeric' placeholder='Enter grind size...'/>
@@ -203,16 +192,11 @@ useFocusEffect(
 
 
       {(grinders.length !== 0 || coffees.length !== 0) ? (
-        <Button title="Save Brew Log ☕" onPress={handleBrewSave}/>
+        <CustomButton title="Save Brew Log ☕" onPress={handleBrewSave}/>
       ) : (
-        <Text>Please select a coffee and a grinder</Text>
+        <AppText>Please select a coffee and a grinder</AppText>
       )}
 
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { padding: 20,
-  alignItems: 'center',},
-});

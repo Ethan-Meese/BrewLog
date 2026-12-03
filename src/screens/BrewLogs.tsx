@@ -2,6 +2,9 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, Button } from 'react-native';
 import { Brew } from './AddBrew';
 import { settings } from './Settings';
+import { styles } from '../styles';
+import AppText from '../components/AppText';
+import CustomButton from '../components/CustomButton';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -54,14 +57,14 @@ export default function BrewLogs({navigation, route}: any) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text>You have {brewLogsArr.length} brew logs!</Text>
+      <AppText>You have {brewLogsArr.length} brew logs!</AppText>
       {(brewLogsArr.length > 0 || isEditing === true) && (
-        <Button title={isEditing ? "Done" : "Edit BrewLogs"} onPress={() => setEditing(!isEditing)}/>
+        <CustomButton title={isEditing ? "Done" : "Edit BrewLogs"} onPress={() => setEditing(!isEditing)}/>
       )}
 
       {[...brewMethodButtons].map((brewMethod) =>(
         <View key={brewMethod}>
-          <Button title={brewMethod} onPress={() => setSelectedBrewMethod(brewMethod)}/>
+          <CustomButton title={brewMethod} onPress={() => setSelectedBrewMethod(brewMethod)}/>
         </View>
       ))}
       
@@ -70,65 +73,65 @@ export default function BrewLogs({navigation, route}: any) {
           {brewLogsArr.filter((brew) => brew._brewMethod === selectedBrewMethod).map((brew, index) => (
             <View key={index}>
 
-              <Text>Brew Method: {brew._brewMethod}</Text>
-              <Text>Coffee Name: {brew._coffee?._coffeeName}</Text>
+              <AppText>Brew Method: {brew._brewMethod}</AppText>
+              <AppText>Coffee Name: {brew._coffee?._coffeeName}</AppText>
 
               {brew._coffee?._coffeeBrand !== "" && (
-              <Text> Coffee Brand: {brew._coffee?._coffeeBrand}</Text> 
+              <AppText> Coffee Brand: {brew._coffee?._coffeeBrand}</AppText> 
               )}
 
               {brew._coffee?._coffeeOrigin !== "" && (
-              <Text> Coffee Origin: {brew._coffee?._coffeeOrigin}</Text> 
+              <AppText> Coffee Origin: {brew._coffee?._coffeeOrigin}</AppText> 
               )}
 
               {brew._coffee?._coffeeRoast !== "" && (
-              <Text> Coffee Roast: {brew._coffee?._coffeeRoast}</Text> 
+              <AppText> Coffee Roast: {brew._coffee?._coffeeRoast}</AppText> 
               )}
 
               {brew._coffee?._notes !== "" && (
-              <Text> Coffee Notes: {brew._coffee?._notes}</Text> 
+              <AppText> Coffee Notes: {brew._coffee?._notes}</AppText> 
               )}
 
 
               {brew._coffeeDose !== "" && (
-              <Text>Coffee Dose: {brew._coffeeDose}{settings.isMetric ? 'g' : 'oz'}</Text>
+              <AppText>Coffee Dose: {brew._coffeeDose}{settings.isMetric ? 'g' : 'oz'}</AppText>
               )}
 
               {brew._water !== "" && (
-              <Text>Water Dose: {brew._water}{settings.isMetric ? 'g' : 'fl oz'}</Text>
+              <AppText>Water Dose: {brew._water}{settings.isMetric ? 'g' : 'fl oz'}</AppText>
               )}
 
               {brew._ratio !== null && (
-              <Text>Ratio: 1:{brew._ratio}</Text>
+              <AppText>Ratio: 1:{brew._ratio}</AppText>
               )}
 
               {brew._waterTemp !== "" && (
-              <Text>Water Tempature: {brew._waterTemp}{settings.isMetric ? '°C' : '°F'}</Text>
+              <AppText>Water Tempature: {brew._waterTemp}{settings.isMetric ? '°C' : '°F'}</AppText>
               )}
 
               {brew._time !== "" && (
-              <Text>Coffee Dose: {brew._time}</Text>
+              <AppText>Coffee Dose: {brew._time}</AppText>
               )}
 
 
-              <Text>Grinder: {brew._grinder?._grinderName}</Text>
+              <AppText>Grinder: {brew._grinder?._grinderName}</AppText>
 
               {brew._grindSize !== "" && (
-                <Text>Grind Size: {brew._grindSize}</Text>
+                <AppText>Grind Size: {brew._grindSize}</AppText>
               )}
 
               {brew._rating !== "" && (
-                <Text>Brew Rating: {brew._rating}</Text>
+                <AppText>Brew Rating: {brew._rating}</AppText>
               )}
 
               {brew._notes !== "" && (
-                <Text>Notes: {brew._notes}</Text>
+                <AppText>Notes: {brew._notes}</AppText>
               )}
 
               {isEditing === true &&(
                 <>
-                  <Button title="Remove BrewLog" onPress={() => removeBrewLog(brew)}/>
-                  <Button title="Edit BrewLog" onPress={() => editBrewLog(brew)}/>
+                  <CustomButton title="Remove BrewLog" onPress={() => removeBrewLog(brew)}/>
+                  <CustomButton title="Edit BrewLog" onPress={() => editBrewLog(brew)}/>
                 </>
               )}
               </View>
@@ -139,66 +142,66 @@ export default function BrewLogs({navigation, route}: any) {
               {brewLogsArr.map((brew, index) => (
                 <View key={index}>
 
-                  <Text>Brew Method: {brew._brewMethod}</Text>
-                  <Text>Coffee Name: {brew._coffee?._coffeeName}</Text>
+                  <AppText>Brew Method: {brew._brewMethod}</AppText>
+                  <AppText>Coffee Name: {brew._coffee?._coffeeName}</AppText>
 
                   {brew._coffee?._coffeeBrand !== "" && (
-                  <Text> Coffee Brand: {brew._coffee?._coffeeBrand}</Text> 
+                  <AppText> Coffee Brand: {brew._coffee?._coffeeBrand}</AppText> 
                   )}
 
                   {brew._coffee?._coffeeOrigin !== "" && (
-                  <Text> Coffee Origin: {brew._coffee?._coffeeOrigin}</Text> 
+                  <AppText> Coffee Origin: {brew._coffee?._coffeeOrigin}</AppText> 
                   )}
 
                   {brew._coffee?._coffeeRoast !== "" && (
-                  <Text> Coffee Roast: {brew._coffee?._coffeeRoast}</Text> 
+                  <AppText> Coffee Roast: {brew._coffee?._coffeeRoast}</AppText> 
                   )}
 
                   {brew._coffee?._notes !== "" && (
-                  <Text> Coffee Notes: {brew._coffee?._notes}</Text> 
+                  <AppText> Coffee Notes: {brew._coffee?._notes}</AppText> 
                   )}
 
 
                   {brew._coffeeDose !== "" && (
-                  <Text>Coffee Dose: {brew._coffeeDose} {settings.isMetric ? 'g' : 'oz'}</Text>
+                  <AppText>Coffee Dose: {brew._coffeeDose} {settings.isMetric ? 'g' : 'oz'}</AppText>
                   )}
 
                   {brew._water !== "" && (
-                  <Text>Yield: {brew._water} {settings.isMetric ? 'g' : 'fl oz'}</Text>
+                  <AppText>Yield: {brew._water} {settings.isMetric ? 'g' : 'fl oz'}</AppText>
                   )}
 
                   {brew._ratio !== null && (
-                  <Text>Ratio: 1:{brew._ratio}</Text>
+                  <AppText>Ratio: 1:{brew._ratio}</AppText>
                   )}
 
                   {brew._waterTemp !== "" && (
-                  <Text>Water Tempature: {brew._waterTemp}{settings.isMetric ? '°C' : '°F'}</Text>
+                  <AppText>Water Tempature: {brew._waterTemp}{settings.isMetric ? '°C' : '°F'}</AppText>
                   )}
 
                   {brew._time !== "" && (
-                  <Text>Time: {brew._time}</Text>
+                  <AppText>Time: {brew._time}</AppText>
                   )}
 
 
-                  <Text>Grinder: {brew._grinder?._grinderName}</Text>
+                  <AppText>Grinder: {brew._grinder?._grinderName}</AppText>
 
                   {brew._grindSize !== "" && (
-                    <Text>Grind Size: {brew._grindSize}</Text>
+                    <AppText>Grind Size: {brew._grindSize}</AppText>
                   )}
 
                   {brew._rating !== "" && (
-                    <Text>Brew Rating: {brew._rating}</Text>
+                    <AppText>Brew Rating: {brew._rating}</AppText>
                   )}
 
                   {brew._notes !== "" && (
-                    <Text>Notes: {brew._notes}</Text>
+                    <AppText>Notes: {brew._notes}</AppText>
                   )}
-                  <Text></Text>
+                  <AppText></AppText>
 
                   {isEditing === true &&(
                     <>
-                      <Button title="Remove BrewLog" onPress={() => removeBrewLog(brew)}/>
-                      <Button title="Edit BrewLog" onPress={() => editBrewLog(brew)}/>
+                      <CustomButton title="Remove BrewLog" onPress={() => removeBrewLog(brew)}/>
+                      <CustomButton title="Edit BrewLog" onPress={() => editBrewLog(brew)}/>
                     </>
                   )}
                   </View>
@@ -206,17 +209,12 @@ export default function BrewLogs({navigation, route}: any) {
               </>
             )}
 
-            <Text></Text>
+            <AppText></AppText>
 
         {brewLogs.length > 0 &&(
-          <Button title="Save" onPress={handleBrewLogsUpdate}/>
+          <CustomButton title="Save" onPress={handleBrewLogsUpdate}/>
         )}
 
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { padding: 20,
-  alignItems: 'center',},
-});

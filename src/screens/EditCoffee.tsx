@@ -1,6 +1,9 @@
 import React, {useState} from 'react';
 import { View, Text, StyleSheet, Button, TextInput} from 'react-native';
 import { Coffee } from './AddCoffee';
+import { styles } from '../styles';
+import CustomButton from '../components/CustomButton';
+import AppText from '../components/AppText';
 
 export default function AddCoffee({navigation, route}: any) {
     const {coffeeToEdit, coffeesArr, setCoffeesArr} = route.params
@@ -45,39 +48,35 @@ export default function AddCoffee({navigation, route}: any) {
 
     <View style={styles.container}>
 
-        <Text>Coffee Name</Text>
+        <AppText>Coffee Name</AppText>
         <TextInput value={coffeeName} onChangeText={setCoffeeName} placeholder='Enter coffee name...' />
 
-        <Text></Text>
+        <AppText></AppText>
 
-        <Text>Coffee Origin</Text>
+        <AppText>Coffee Origin</AppText>
         <TextInput value={coffeeOrigin} onChangeText={setCoffeeOrigin} placeholder='Enter coffee origin...' />
 
-        <Text></Text>
+        <AppText></AppText>
 
-        <Text>Coffee Roast</Text>
+        <AppText>Coffee Roast</AppText>
         <TextInput value={coffeeRoast} onChangeText={setCoffeeRoast} placeholder='Enter coffee roast...' />
 
-        <Text></Text>
+        <AppText></AppText>
 
-        <Text>Coffee Brand</Text>
+        <AppText>Coffee Brand</AppText>
         <TextInput value={coffeeBrand} onChangeText={setCoffeeBrand} placeholder='Enter coffee brand...' />
 
-        <Text></Text>
+        <AppText></AppText>
 
-        <Text>Notes</Text>
+        <AppText>Notes</AppText>
         <TextInput value={notes} onChangeText={setNotes} placeholder='Enter notes...' />
 
         {coffeeName !== "" ?(
-            <Button title='Save Coffee ☕' onPress={handleCoffeeEdit}/>
+            <CustomButton title='Save Coffee ☕' onPress={handleCoffeeEdit}/>
         ) : (
-            <Text>Please enter a coffee Name</Text>
+            <AppText>Please enter a coffee Name</AppText>
         )}
 
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-});

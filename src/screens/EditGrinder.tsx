@@ -1,7 +1,9 @@
 import React, {useState} from 'react';
 import { View, Text, StyleSheet, Button, TextInput} from 'react-native';
 import { Grinder } from './AddGrinder';
-
+import { styles } from '../styles';
+import CustomButton from '../components/CustomButton';
+import AppText from '../components/AppText';
 
 export default function EditGrinder({navigation, route}: any) {
     const {grinderToEdit, grindersArr, setGrinderArr} = route.params;
@@ -36,24 +38,20 @@ export default function EditGrinder({navigation, route}: any) {
     return (
     <View style={styles.container}>
 
-        <Text>Grinder Name</Text>
+        <AppText>Grinder Name</AppText>
         <TextInput value={grinderName} onChangeText={setGrinderName} placeholder='Enter grinder name...' />
 
-        <Text></Text>
+        <AppText></AppText>
 
-        <Text>Notes</Text>
+        <AppText>Notes</AppText>
         <TextInput value={notes} onChangeText={setNotes} placeholder='Enter any notes...' />
 
         {grinderName !== "" ? (
-        <Button title='Save Grinder' onPress={handleGrinderEdit}/>
+        <CustomButton title='Save Grinder' onPress={handleGrinderEdit}/>
         ) : (
-            <Text>Please enter a grinder name</Text>
+            <AppText>Please enter a grinder name</AppText>
         )}
 
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-});
