@@ -16,7 +16,7 @@ export default function CustomButton({ title, onPress }: CustomButtonProps) {
         pressed && styles.buttonPressed,
       ]}
     >
-      <Text style={styles.textPrimary}>{title}</Text>
+      <Text style={styles.buttonTextStyle}>{title}</Text>
     </Pressable>
   );
 }

@@ -52,7 +52,7 @@ export default function Settings({navigation} : any) {
       </Pressable>
 
       <Picker selectedValue={brewBuddy}
-        onValueChange={(itemValue) => setBrewBuddy(itemValue)} style={{width:"50%"}}>
+        onValueChange={(itemValue) => setBrewBuddy(itemValue)} style={styles.pickerContainer} itemStyle={styles.textPrimary}>
           <Picker.Item label="Coffee Bean" value="CoffeeBean"/>
           <Picker.Item label="Espresso" value="Espresso"/>
           <Picker.Item label="Cat" value="Cat"/>

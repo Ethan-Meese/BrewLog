@@ -192,7 +192,7 @@ useFocusEffect(
 
 
       {(grinders.length !== 0 || coffees.length !== 0) ? (
-        <CustomButton title="Save Brew Log ☕" onPress={handleBrewSave}/>
+        <CustomButton title="Save Brew Log" onPress={handleBrewSave}/>
       ) : (
         <AppText>Please select a coffee and a grinder</AppText>
       )}
