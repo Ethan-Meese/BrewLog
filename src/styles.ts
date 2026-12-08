@@ -1,19 +1,25 @@
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
     backgroundColor: '#292D2A',
+    flex: 1,
   },
+  scrollcontainer: {
+    flexGrow: 1,
+    padding: 20,
+    alignItems: 'center',
+  },
+  
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
   pickerContainer: {
-    width: "50%",
+    width: "100%",
   },
   loadingText: { marginTop: 12 },
   button: { 

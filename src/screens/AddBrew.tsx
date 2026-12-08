@@ -13,6 +13,7 @@ import AppText from '../components/AppText';
 import CustomButton from '../components/CustomButton';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export interface Brew {
   _brewMethod: string;
@@ -100,103 +101,105 @@ useFocusEffect(
   //Maybe change how list is done because styling is very limited
   //Maybe change the rating to do number input only
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollcontainer} showsVerticalScrollIndicator={false}>
 
-      <AppText>Brew Method</AppText> 
+        <AppText>Brew Method</AppText> 
 
-        <Picker selectedValue={brewMethod}
-        onValueChange={(itemValue) => setBrewMethod(itemValue)} style={styles.pickerContainer} itemStyle={styles.textPrimary}>
-          <Picker.Item label="Espresso" value="Espresso"/>
-          <Picker.Item label="Pour-Over" value="Pour-Over"/>
-          <Picker.Item label="Drip" value="Drip"/>
-          <Picker.Item label="AeroPress" value="AeroPress"/>
-          <Picker.Item label="French Press" value="French Press"/>
-          <Picker.Item label="Chemex" value="Chemex"/>
-          <Picker.Item label="Cold Brew" value="Cold Brew"/>
-          <Picker.Item label="Moka Pot" value="Moka Pot"/>
-          <Picker.Item label="Other" value="Other"/>
-        </Picker>
+          <Picker selectedValue={brewMethod}
+          onValueChange={(itemValue) => setBrewMethod(itemValue)} style={styles.pickerContainer} itemStyle={styles.textPrimary}>
+            <Picker.Item label="Espresso" value="Espresso"/>
+            <Picker.Item label="Pour-Over" value="Pour-Over"/>
+            <Picker.Item label="Drip" value="Drip"/>
+            <Picker.Item label="AeroPress" value="AeroPress"/>
+            <Picker.Item label="French Press" value="French Press"/>
+            <Picker.Item label="Chemex" value="Chemex"/>
+            <Picker.Item label="Cold Brew" value="Cold Brew"/>
+            <Picker.Item label="Moka Pot" value="Moka Pot"/>
+            <Picker.Item label="Other" value="Other"/>
+          </Picker>
 
-        {coffees.length > 0 &&
-        <Picker
-          selectedValue={coffeeIndex}
-          onValueChange={(itemValue) => setCoffeeIndex(itemValue)}
-          style={styles.pickerContainer} itemStyle={styles.textPrimary}
-        >
-          {coffees.map((coffee, index) => (
-            <Picker.Item
-              key={index}
-              label={coffee._coffeeName}
-              value={index}/>
-          ))}
-        </Picker>}
-
-        {coffees.length === 0 ? (
-          <>  
-          <AppText>Please add a coffee!</AppText>
-          <CustomButton title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
-          </>
-        ) : (
-          <CustomButton title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
-        )}
-        
-
-      <BrewInput label={settings.isMetric ? 'Coffee Dose (g)' : 'Coffee Dose (oz)'} value={coffeeDose} onChange={setCoffeeDose} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter coffee dose (g)...' : 'Enter coffee dose (oz)...'}/>
-
-
-      {brewMethod !== "Espresso" &&(
-        <>
-          <BrewInput label={settings.isMetric ? 'Water Amount (g)' : 'Water Amount (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water amount (g)...' : 'Enter water amount(fl oz)...'} />
-          <AppText>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and water to get the ratio"}</AppText>
-        </>
-      )}
-      
-      {brewMethod === "Espresso" &&(
-        <>
-        <BrewInput label={settings.isMetric ? 'Espresso Yield (g)' : 'Espresso Yield (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Espresso yield (g)... ' : 'Espresso yield (fl oz)...'} />
-        <AppText>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and yield to get the ratio"}</AppText>
-        </>
-      )}
-
-      <BrewInput label={settings.isMetric ? 'Water Tempature (°C)' : 'Water Tempature (°F)'} value={waterTemp} onChange={setWaterTemp} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water tempature °C...' : 'Enter water tempature °F...'}/>
-
-      <BrewInput label='Brew Time' value={time} onChange={setTime} placeholder='Enter brew time...' />
-
-      {grinders.length > 0 && 
-        <Picker
-            selectedValue={grinderIndex}
-            onValueChange={(itemValue) => setGrinderIndex(itemValue)}
-            style={styles.pickerContainer} itemStyle={styles.textPrimary}>
-            {grinders.map((grinder, index) => (
+          {coffees.length > 0 &&
+          <Picker
+            selectedValue={coffeeIndex}
+            onValueChange={(itemValue) => setCoffeeIndex(itemValue)}
+            style={styles.pickerContainer} itemStyle={styles.textPrimary}
+          >
+            {coffees.map((coffee, index) => (
               <Picker.Item
                 key={index}
-                label={grinder._grinderName}
+                label={coffee._coffeeName}
                 value={index}/>
             ))}
-        </Picker>}
+          </Picker>}
 
-        {grinders.length === 0 ? (
-        <>  
-        <AppText>Please add a grinder!</AppText>
-        <CustomButton title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
-        </>
-      ) : (
-        <CustomButton title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
-      )}
+          {coffees.length === 0 ? (
+            <>  
+            <AppText>Please add a coffee!</AppText>
+            <CustomButton title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
+            </>
+          ) : (
+            <CustomButton title="Add Coffee" onPress={() => navigation.navigate("Add Coffee")}/>
+          )}
+          
 
-      <BrewInput label='Grind Size' value={grindSize} onChange={setGrindSize} keyboardType='numeric' placeholder='Enter grind size...'/>
-
-      <BrewInput label='Rating' value={rating} onChange={setRating} placeholder='Enter rating...'/>
-
-      <BrewInput label='Notes' value={notes} onChange={setNotes} placeholder='Enter notes...'/>
+        <BrewInput label={settings.isMetric ? 'Coffee Dose (g)' : 'Coffee Dose (oz)'} value={coffeeDose} onChange={setCoffeeDose} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter coffee dose (g)...' : 'Enter coffee dose (oz)...'}/>
 
 
-      {(grinders.length !== 0 || coffees.length !== 0) ? (
-        <CustomButton title="Save Brew Log" onPress={handleBrewSave}/>
-      ) : (
-        <AppText>Please select a coffee and a grinder</AppText>
-      )}
+        {brewMethod !== "Espresso" &&(
+          <>
+            <BrewInput label={settings.isMetric ? 'Water Amount (g)' : 'Water Amount (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water amount (g)...' : 'Enter water amount(fl oz)...'} />
+            <AppText>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and water to get the ratio"}</AppText>
+          </>
+        )}
+        
+        {brewMethod === "Espresso" &&(
+          <>
+          <BrewInput label={settings.isMetric ? 'Espresso Yield (g)' : 'Espresso Yield (fl oz)'} value={water} onChange={setWater} keyboardType='numeric' placeholder={settings.isMetric ? 'Espresso yield (g)... ' : 'Espresso yield (fl oz)...'} />
+          <AppText>{ratio !== null ? `Ratio is 1:${ratio}` : "Enter dose and yield to get the ratio"}</AppText>
+          </>
+        )}
 
-    </ScrollView>
+        <BrewInput label={settings.isMetric ? 'Water Tempature (°C)' : 'Water Tempature (°F)'} value={waterTemp} onChange={setWaterTemp} keyboardType='numeric' placeholder={settings.isMetric ? 'Enter water tempature °C...' : 'Enter water tempature °F...'}/>
+
+        <BrewInput label='Brew Time' value={time} onChange={setTime} placeholder='Enter brew time...' />
+
+        {grinders.length > 0 && 
+          <Picker
+              selectedValue={grinderIndex}
+              onValueChange={(itemValue) => setGrinderIndex(itemValue)}
+              style={styles.pickerContainer} itemStyle={styles.textPrimary}>
+              {grinders.map((grinder, index) => (
+                <Picker.Item
+                  key={index}
+                  label={grinder._grinderName}
+                  value={index}/>
+              ))}
+          </Picker>}
+
+          {grinders.length === 0 ? (
+          <>  
+          <AppText>Please add a grinder!</AppText>
+          <CustomButton title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
+          </>
+        ) : (
+          <CustomButton title="Add Grinder" onPress={() => navigation.navigate("Add Grinder")}/>
+        )}
+
+        <BrewInput label='Grind Size' value={grindSize} onChange={setGrindSize} keyboardType='numeric' placeholder='Enter grind size...'/>
+
+        <BrewInput label='Rating' value={rating} onChange={setRating} placeholder='Enter rating...'/>
+
+        <BrewInput label='Notes' value={notes} onChange={setNotes} placeholder='Enter notes...'/>
+
+
+        {(grinders.length !== 0 || coffees.length !== 0) ? (
+          <CustomButton title="Save Brew Log" onPress={handleBrewSave}/>
+        ) : (
+          <AppText>Please select a coffee and a grinder</AppText>
+        )}
+
+      </ScrollView>
+    </SafeAreaView>
   );
 }

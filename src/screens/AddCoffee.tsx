@@ -5,6 +5,8 @@ import { styles } from '../styles';
 import AppText from '../components/AppText';
 import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BrewInput from '../components/BrewInput';
 export interface Coffee{
     _coffeeName: string;
     _coffeeOrigin: string;
@@ -51,37 +53,31 @@ export default function AddCoffee({navigation}: any) {
 
     return (
 
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
+        <BrewInput label='Coffee Name' value={coffeeName} onChange={setCoffeeName} placeholder='Enter coffee name...'/>
+        
+        <AppText></AppText>
 
-        <AppText>Coffee Name</AppText>
-        <TextInput value={coffeeName} onChangeText={setCoffeeName} placeholder='Enter coffee name...' />
+        <BrewInput label='Coffee Origin' value={coffeeOrigin} onChange={setCoffeeOrigin} placeholder='Enter coffee origin...'/>
 
         <AppText></AppText>
 
-        <AppText>Coffee Origin</AppText>
-        <TextInput value={coffeeOrigin} onChangeText={setCoffeeOrigin} placeholder='Enter coffee origin...' />
+        <BrewInput label='Coffee Roast' value={coffeeRoast} onChange={setCoffeeRoast} placeholder='Enter coffee roast...'/>
 
         <AppText></AppText>
 
-        <AppText>Coffee Roast</AppText>
-        <TextInput value={coffeeRoast} onChangeText={setCoffeeRoast} placeholder='Enter coffee roast...' />
-
+        <BrewInput label='Coffee Brand' value={coffeeBrand} onChange={setCoffeeBrand} placeholder='Enter coffee brand...'/>
+        
         <AppText></AppText>
 
-        <AppText>Coffee Brand</AppText>
-        <TextInput value={coffeeBrand} onChangeText={setCoffeeBrand} placeholder='Enter coffee brand...' />
-
-        <AppText></AppText>
-
-        <AppText>Notes</AppText>
-        <TextInput value={notes} onChangeText={setNotes} placeholder='Enter notes...' />
+        <BrewInput label='Notes' value={notes} onChange={setNotes} placeholder='Enter notes...'/>
 
         {coffeeName !== "" ?(
-            <CustomButton title='Save Coffee ☕' onPress={handleCoffeeSave}/>
+            <CustomButton title='Save Coffee' onPress={handleCoffeeSave}/>
         ) : (
             <AppText>Please enter a coffee Name</AppText>
         )}
         
-    </View>
+    </SafeAreaView>
   );
 }

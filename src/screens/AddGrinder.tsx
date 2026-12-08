@@ -5,6 +5,7 @@ import { styles } from '../styles';
 import AppText from '../components/AppText';
 import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import BrewInput from '../components/BrewInput';
 
 
 export interface Grinder{
@@ -45,13 +46,13 @@ export default function AddGrinder({navigation}: any) {
     return (
     <View style={styles.container}>
 
-        <AppText>Grinder Name</AppText>
-        <TextInput value={grinderName} onChangeText={setGrinderName} placeholder='Enter grinder name...' />
+        <BrewInput label='Grinder Name' value={grinderName} onChange={setGrinderName} placeholder='Enter grinder name...'/>
 
         <AppText></AppText>
 
-        <AppText>Notes</AppText>
-        <TextInput value={notes} onChangeText={setNotes} placeholder='Enter any notes...' />
+        <BrewInput label='Notes' value={notes} onChange={setNotes} placeholder='Enter any notes...'/>
+
+        <AppText></AppText>
 
         {grinderName !== "" ? (
         <CustomButton title='Save Grinder' onPress={handleGrinderSave}/>

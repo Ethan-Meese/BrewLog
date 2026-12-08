@@ -1,6 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, Button } from 'react-native';
-import { GestureHandlerRootView, ScrollView } from 'react-native-gesture-handler';
+import { View, Text, StyleSheet, Button, ScrollView } from 'react-native';
 import { Coffee } from './AddCoffee';
 import { useFocusEffect } from '@react-navigation/native';
 import { brewLogs } from './BrewLogs';
@@ -8,6 +7,7 @@ import { styles } from '../styles';
 import AppText from '../components/AppText';
 import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export let coffees:Coffee[] = [];
 
@@ -78,8 +78,8 @@ export default function Coffees({navigation, route}: any) {
     );
 
   return (
-    <GestureHandlerRootView style={styles.container}>
-      <ScrollView>
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollcontainer} showsVerticalScrollIndicator={false}>
         
         <AppText>You have {coffeesArr.length} coffees</AppText>
         {(coffeesArr.length > 0 || isEditing === true)&&(
@@ -112,7 +112,7 @@ export default function Coffees({navigation, route}: any) {
           )}
 
       </ScrollView>
-    </GestureHandlerRootView>
+    </SafeAreaView>
     
   );
 }
