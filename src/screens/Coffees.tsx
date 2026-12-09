@@ -77,6 +77,8 @@ export default function Coffees({navigation, route}: any) {
       }, [])
     );
 
+    // Update this screen next to make it look similar to the BrewLogs screen
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollcontainer} showsVerticalScrollIndicator={false}>
@@ -107,9 +109,12 @@ export default function Coffees({navigation, route}: any) {
             </View>
           ))}
 
-          {coffees.length > 0 && (
+          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+            {coffees.length > 0 && (
             <CustomButton title="Save" onPress={handleCoffeesUpdate}/>
           )}
+          </View>
+          
 
       </ScrollView>
     </SafeAreaView>
