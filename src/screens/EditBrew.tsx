@@ -18,15 +18,23 @@ export default function EditBrew({navigation, route}: any) {
   const {brewToEdit, brewLogsArr, setBrewLogsArr} = route.params;
 
   const [brewMethod, setBrewMethod] = useState(brewToEdit._brewMethod);
-  const [coffeeIndex, setCoffeeIndex] = useState(brewToEdit._coffee?._index);
-  const selectedCoffee = coffees[coffeeIndex ?? 0];
+  const [coffeeIndex, setCoffeeIndex] = useState<number | undefined>(() =>
+    coffees.find(coffee => coffee._index === brewToEdit._coffee?._index)?._index ??
+    coffees.find(coffee => coffee._coffeeName === brewToEdit._coffee?._coffeeName)?._index
+  );
+  const selectedCoffee =
+    coffees.find(coffee => coffee._index === coffeeIndex) ?? brewToEdit._coffee ?? null;
   const [coffeeDose, setCoffeeDose] = useState(brewToEdit._coffeeDose);
   const [water, setWater] = useState(brewToEdit._water);
   // Ratio is made down below
   const [waterTemp, setWaterTemp] = useState(brewToEdit._waterTemp);
   const [time, setTime] = useState(brewToEdit._time);
-  const [grinderIndex, setGrinderIndex] = useState(brewToEdit._grinder?._index);
-  const selectedGrinder = grinders[grinderIndex ?? 0];
+  const [grinderIndex, setGrinderIndex] = useState<number | undefined>(() =>
+    grinders.find(grinder => grinder._index === brewToEdit._grinder?._index)?._index ??
+    grinders.find(grinder => grinder._grinderName === brewToEdit._grinder?._grinderName)?._index
+  );
+  const selectedGrinder =
+    grinders.find(grinder => grinder._index === grinderIndex) ?? brewToEdit._grinder ?? null;
   const [grindSize, setGrindSize] = useState(brewToEdit._grindSize);
   const [rating, setRating] = useState(brewToEdit._rating);
   const [notes, setNotes] = useState(brewToEdit._notes);
@@ -98,14 +106,14 @@ export default function EditBrew({navigation, route}: any) {
           {coffees.length > 0 &&
           <Picker
             selectedValue={coffeeIndex}
-            onValueChange={(itemValue) => setCoffeeIndex(itemValue)}
+            onValueChange={setCoffeeIndex}
             style={styles.pickerContainer} itemStyle={styles.textPrimary}
           >
-            {coffees.map((coffee, index) => (
+            {coffees.map(coffee => (
               <Picker.Item
-                key={index}
+                key={coffee._index}
                 label={coffee._coffeeName}
-                value={index}/>
+                value={coffee._index}/>
             ))}
           </Picker>}
 
@@ -145,11 +153,11 @@ export default function EditBrew({navigation, route}: any) {
               selectedValue={grinderIndex}
               onValueChange={(itemValue) => setGrinderIndex(itemValue)}
               style={styles.pickerContainer} itemStyle={styles.textPrimary}>
-              {grinders.map((grinder, index) => (
+              {grinders.map(grinder => (
                 <Picker.Item
-                  key={index}
+                  key={grinder._index}
                   label={grinder._grinderName}
-                  value={index}/>
+                  value={grinder._index}/>
               ))}
           </Picker>}
 

@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
-import { View, Text, StyleSheet, Button, TextInput} from 'react-native';
+import { View, Text, StyleSheet, Button, TextInput, ScrollView} from 'react-native';
 import { Coffee } from './AddCoffee';
-import { styles } from '../styles';
+import { coffeeStyles, styles } from '../styles';
 import CustomButton from '../components/CustomButton';
 import AppText from '../components/AppText';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import BrewInput from '../components/BrewInput';
 
 export default function AddCoffee({navigation, route}: any) {
     const {coffeeToEdit, coffeesArr, setCoffeesArr} = route.params
@@ -46,37 +48,51 @@ export default function AddCoffee({navigation, route}: any) {
 
     return (
 
-    <View style={styles.container}>
+        <SafeAreaView style={coffeeStyles.container}>
+            <ScrollView contentContainerStyle={coffeeStyles.scrollContent}>
 
-        <AppText>Coffee Name</AppText>
-        <TextInput value={coffeeName} onChangeText={setCoffeeName} placeholder='Enter coffee name...' />
+                <View style={coffeeStyles.header}>
 
-        <AppText></AppText>
+                    <Text style={coffeeStyles.title}>Add Coffee</Text>
+                    <Text style={coffeeStyles.subtitle}>Add a coffee to your log</Text>
 
-        <AppText>Coffee Origin</AppText>
-        <TextInput value={coffeeOrigin} onChangeText={setCoffeeOrigin} placeholder='Enter coffee origin...' />
+                </View>
 
-        <AppText></AppText>
+                <View style={coffeeStyles.divider}/>
 
-        <AppText>Coffee Roast</AppText>
-        <TextInput value={coffeeRoast} onChangeText={setCoffeeRoast} placeholder='Enter coffee roast...' />
+                <View style={coffeeStyles.form}>
 
-        <AppText></AppText>
+                    <View style={coffeeStyles.inputGroup}>
+                        <BrewInput label='Coffee Name' value={coffeeName} onChange={setCoffeeName} placeholder='Enter coffee name...'/>
+                    </View>
 
-        <AppText>Coffee Brand</AppText>
-        <TextInput value={coffeeBrand} onChangeText={setCoffeeBrand} placeholder='Enter coffee brand...' />
+                    <View style={coffeeStyles.inputGroup}>
+                        <BrewInput label='Coffee Origin' value={coffeeOrigin} onChange={setCoffeeOrigin} placeholder='Enter coffee origin...'/>
+                    </View>
 
-        <AppText></AppText>
+                    <View style={coffeeStyles.inputGroup}>
+                        <BrewInput label='Coffee Roast' value={coffeeRoast} onChange={setCoffeeRoast} placeholder='Enter coffee roast...'/>
+                    </View>
 
-        <AppText>Notes</AppText>
-        <TextInput value={notes} onChangeText={setNotes} placeholder='Enter notes...' />
+                    <View style={coffeeStyles.inputGroup}>
+                        <BrewInput label='Coffee Brand' value={coffeeBrand} onChange={setCoffeeBrand} placeholder='Enter coffee brand...'/>
+                    </View>
 
-        {coffeeName !== "" ?(
-            <CustomButton title='Save Coffee ☕' onPress={handleCoffeeEdit}/>
-        ) : (
-            <AppText>Please enter a coffee Name</AppText>
-        )}
+                    <View style={coffeeStyles.inputGroup}>
+                        <BrewInput label='Notes' value={notes} onChange={setNotes} placeholder='Enter notes...'/>
+                    </View>
 
-    </View>
-  );
+                </View>
+                    
+                {coffeeName !== "" ?(
+                    <View style={{justifyContent: 'center', alignItems: 'center'}}>
+                        <CustomButton title='Save Coffee' onPress={handleCoffeeEdit}/>
+                    </View>
+                    
+                ) : (
+                    <AppText style={{textAlign: "center"}}>Please enter a coffee Name</AppText>
+                )}
+            </ScrollView>
+        </SafeAreaView>
+    );
 }

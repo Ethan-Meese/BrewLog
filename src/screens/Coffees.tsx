@@ -1,15 +1,146 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, Button, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, Button, ScrollView, Pressable } from 'react-native';
 import { Coffee } from './AddCoffee';
 import { useFocusEffect } from '@react-navigation/native';
 import { brewLogs } from './BrewLogs';
-import { styles } from '../styles';
+import { brewStyles, styles } from '../styles';
 import AppText from '../components/AppText';
 import CustomButton from '../components/CustomButton';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export let coffees:Coffee[] = [];
+
+// Checks whether a value has been entered
+const hasValue = (value: any) =>
+  value !== null && value !== undefined && value !== '';
+
+// Small reusable detail row
+function DetailRow({
+  label,
+  value,
+}: {
+  label: string;
+  value: any;
+}) {
+  return (
+    <View style={brewStyles.detailRow}>
+      <Text style={brewStyles.detailLabel}>{label}</Text>
+      <Text style={brewStyles.detailValue}>{String(value)}</Text>
+    </View>
+  );
+}
+
+// Individual Brew Log Component
+function CoffeeLogItem({
+  coffee,
+  index,
+  isEditing,
+  onEdit,
+  onRemove,
+}: {
+  coffee: Coffee;
+  index: number;
+  isEditing: boolean;
+  onEdit: () => void;
+  onRemove: () => void;
+}) {
+
+  const [expanded, setExpanded] = useState(false);
+
+  const coffeeName = coffee._coffeeName || 'Untitled Coffee';
+
+  return (
+    <View style={brewStyles.brewLog}>
+
+      {/* Header */}
+      <View style={brewStyles.brewLogHeader}>
+        <View style={brewStyles.brewLogHeading}>
+          <Text style={brewStyles.brewLogTitle}>
+            {coffeeName}
+          </Text>
+
+          <Text style={brewStyles.brewLogNumber}>
+            #{String(index + 1).padStart(3, '0')}
+          </Text>
+        </View>
+      </View>
+
+      {/* Expandable Details */}
+      {expanded && (
+        <View style={brewStyles.expandedDetails}>
+
+          <Text style={brewStyles.sectionLabel}>
+            ADDITIONAL COFFEE INFORMATION
+          </Text>
+
+          {hasValue(coffee._coffeeBrand) || 
+           hasValue(coffee._coffeeOrigin) || 
+           hasValue(coffee._coffeeRoast) || 
+           hasValue(coffee._notes) ? (
+            <>
+              {hasValue(coffee._coffeeBrand) && (
+                <DetailRow label="Brand" value={coffee._coffeeBrand} />
+              )}
+
+              {hasValue(coffee._coffeeOrigin) && (
+                <DetailRow label="Origin" value={coffee._coffeeOrigin} />
+              )}
+
+              {hasValue(coffee._coffeeRoast) && (
+                <DetailRow label="Roast" value={coffee._coffeeRoast} />
+              )}
+
+              {hasValue(coffee._notes) && (
+                <DetailRow label="Coffee Notes" value={coffee._notes} />
+              )}
+            </>
+            ) : (
+            <AppText>No Additional Information</AppText>
+          )}
+
+        </View>
+      )}
+
+      {/* Expand / Collapse */}
+      <Pressable
+        style={brewStyles.detailsButton}
+        onPress={() => setExpanded(!expanded)}
+      >
+        <Text style={brewStyles.detailsButtonText}>
+          {expanded ? 'Show less' : 'View details'}
+        </Text>
+
+        <Text style={brewStyles.detailsArrow}>
+          {expanded ? '⌃' : '⌄'}
+        </Text>
+      </Pressable>
+
+      {/* Editing Options */}
+      {isEditing && (
+        <View style={brewStyles.editActions}>
+          <Pressable
+            style={brewStyles.editButton}
+            onPress={onEdit}
+          >
+            <Text style={brewStyles.editButtonText}>Edit</Text>
+          </Pressable>
+
+          <Pressable
+            style={brewStyles.removeButton}
+            onPress={onRemove}
+          >
+            <Text style={brewStyles.removeButtonText}>Remove</Text>
+          </Pressable>
+        </View>
+      )}
+
+      {/* Divider */}
+      <View style={brewStyles.brewLogDivider} />
+
+    </View>
+  );
+}
 
 
 export default function Coffees({navigation, route}: any) {
@@ -54,14 +185,6 @@ export default function Coffees({navigation, route}: any) {
     }
   };
 
-  /* Keep for now just in case
-  const removeCoffee = (index: number) =>{
-    const tempCoffeeArr = [...coffeesArr];
-    tempCoffeeArr.splice(index, 1);
-    setCoffeesArr(tempCoffeeArr);
-  };
-  */
-
   const removeCoffee = (coffeeToRemove: Coffee) => {
     setCoffeesArr((currentCoffees) => currentCoffees.filter((coffee) => coffee !== coffeeToRemove));
   }
@@ -77,47 +200,48 @@ export default function Coffees({navigation, route}: any) {
       }, [])
     );
 
-    // Update this screen next to make it look similar to the BrewLogs screen
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollcontainer} showsVerticalScrollIndicator={false}>
-        
-        <AppText>You have {coffeesArr.length} coffees</AppText>
-        {(coffeesArr.length > 0 || isEditing === true)&&(
-          <>
-            <CustomButton title={isEditing ? "Done" : "Edit Coffees"} onPress={() => setEditing(!isEditing)} />
-          </>
-        )}
+    return(
+      <SafeAreaView style={brewStyles.safeArea}>
+        <ScrollView contentContainerStyle={brewStyles.scrollContent} showsVerticalScrollIndicator={false}>
 
-        <AppText></AppText>
-
-          {coffeesArr.map((coffee, index) => (
-            <View key={index}>
-              <AppText>Coffee Name: {coffee._coffeeName}</AppText>
-              <AppText>Coffee Origin: {coffee._coffeeOrigin !== "" ? coffee._coffeeOrigin : "N/A"}</AppText> 
-              <AppText>Coffee Roast: {coffee._coffeeRoast !== "" ? coffee._coffeeRoast : "N/A"} </AppText>
-              <AppText>Coffee Brand: {coffee._coffeeBrand !== "" ? coffee._coffeeBrand : "N/A"}</AppText>
-              <AppText>Notes: {coffee._notes !== "" ? coffee._notes : "N/A"}</AppText>
-              {isEditing && (
-                <>
-                  <CustomButton title="Remove Coffee" onPress={ () => removeCoffee(coffee)}/>
-                  <CustomButton title="Edit Coffee" onPress={ () => editCoffee(coffee)}/>
-                </>
-              )}
-              <AppText></AppText>
+          <View style={brewStyles.pageHeader}>
+            <View>
+              <Text style={brewStyles.pageTitle}>Your Coffee Logs</Text>
+              <Text style={brewStyles.pageSubtitle}>{coffeesArr.length} saved coffees</Text>
             </View>
-          ))}
 
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
-            {coffees.length > 0 && (
-            <CustomButton title="Save" onPress={handleCoffeesUpdate}/>
+            {coffeesArr.length > 0 && (
+              <Pressable onPress={() => setEditing(!isEditing)}>
+                <Text style={brewStyles.editToggle}>{isEditing ? 'Done' : 'Edit'}</Text>
+              </Pressable>
+            )}
+          </View>
+
+          <View style={brewStyles.brewLogList}>
+            {coffeesArr.length > 0 ? (coffeesArr.map((coffee, index) => (
+              <CoffeeLogItem 
+              key={index}
+              coffee={coffee}
+              index={index}
+              isEditing={isEditing}
+              onEdit={() => editCoffee(coffee)}
+              onRemove={() => removeCoffee(coffee)}/>
+            ))
+          ) : (
+            <Text style={brewStyles.emptyText}>No coffee logs found.</Text>
           )}
           </View>
-          
+  
+          {/*Save Changes */}
+          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+            
+            {coffees.length > 0 && (
+              <CustomButton title="Save Changes" onPress={handleCoffeesUpdate}/>
+            )}
+          </View>
 
-      </ScrollView>
-    </SafeAreaView>
-    
-  );
+        </ScrollView>
+      </SafeAreaView>
+    );
 }

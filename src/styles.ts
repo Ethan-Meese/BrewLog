@@ -304,3 +304,100 @@ export const brewStyles = StyleSheet.create({
 
 });
 
+
+export const coffeeStyles = StyleSheet.create({
+
+  // Main Screen
+  container: {
+    flex: 1,
+    backgroundColor: '#292D2A',
+  },
+
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 24,
+    paddingTop: 25,
+    paddingBottom: 40,
+  },
+
+  // Header
+  header: {
+    marginBottom: 22,
+  },
+
+  title: {
+    color: '#F5F1E9',
+    fontSize: 25,
+    fontWeight: '600',
+  },
+
+  subtitle: {
+    color: '#B5B9B2',
+    fontSize: 14,
+    marginTop: 6,
+  },
+
+  divider: {
+    height: 1,
+    backgroundColor: '#50574F',
+    marginBottom: 28,
+  },
+
+  // Form
+  form: {
+    width: '100%',
+  },
+
+  inputGroup: {
+    marginBottom: 24,
+  },
+
+  // Validation
+  validationText: {
+    color: '#C69B69',
+    fontSize: 13,
+    marginTop: 2,
+    marginBottom: 15,
+  },
+
+  // Save Button
+  saveButton: {
+    backgroundColor: '#496653',
+    paddingVertical: 13,
+    paddingHorizontal: 25,
+    borderRadius: 25,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 10,
+    alignSelf: 'center',
+    minWidth: 150,
+  },
+
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+    // Input Fields
+  inputContainer: {
+    width: '100%',
+  },
+
+  inputLabel: {
+    color: '#F5F1E9',
+    fontSize: 15,
+    fontWeight: '500',
+    marginBottom: 9,
+  },
+
+  textInput: {
+    backgroundColor: '#343A35',
+    color: '#C69B69',
+    fontSize: 15,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+    borderRadius: 10,
+    width: '100%',
+    minHeight: 48,
+  },
+});

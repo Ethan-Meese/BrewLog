@@ -94,20 +94,26 @@ function BrewLogItem({
             COFFEE INFORMATION
           </Text>
 
-          {hasValue(brew._coffee?._coffeeBrand) && (
-            <DetailRow label="Brand" value={brew._coffee?._coffeeBrand} />
-          )}
-
-          {hasValue(brew._coffee?._coffeeOrigin) && (
-            <DetailRow label="Origin" value={brew._coffee?._coffeeOrigin} />
-          )}
-
-          {hasValue(brew._coffee?._coffeeRoast) && (
-            <DetailRow label="Roast" value={brew._coffee?._coffeeRoast} />
-          )}
-
-          {hasValue(brew._coffee?._notes) && (
-            <DetailRow label="Coffee Notes" value={brew._coffee?._notes} />
+          {hasValue(brew._coffee?._coffeeBrand) ||
+           hasValue(brew._coffee?._coffeeOrigin) ||
+           hasValue(brew._coffee?._coffeeRoast) ||
+           hasValue(brew._coffee?._notes) ? (
+            <>
+              {hasValue(brew._coffee?._coffeeBrand) && (
+                <DetailRow label="Brand" value={brew._coffee?._coffeeBrand} />
+              )}
+              {hasValue(brew._coffee?._coffeeOrigin) && (
+                <DetailRow label="Origin" value={brew._coffee?._coffeeOrigin} />
+              )}
+              {hasValue(brew._coffee?._coffeeRoast) && (
+                <DetailRow label="Roast" value={brew._coffee?._coffeeRoast} />
+              )}
+              {hasValue(brew._coffee?._notes) && (
+                <DetailRow label="Coffee Notes" value={brew._coffee?._notes} />
+              )}
+            </>
+          ) : (
+            <AppText>No Additional Information</AppText>
           )}
 
           <Text style={brewStyles.sectionLabel}>
@@ -256,10 +262,10 @@ export default function BrewLogs({navigation, route}: any) {
           </View>
 
           {brewLogsArr.length > 0 && (
-          <Pressable onPress={() => setEditing(!isEditing)}>
-            <Text style={brewStyles.editToggle}>{isEditing ? 'Done' : 'Edit'}</Text>
-          </Pressable>
-        )}
+            <Pressable onPress={() => setEditing(!isEditing)}>
+              <Text style={brewStyles.editToggle}>{isEditing ? 'Done' : 'Edit'}</Text>
+            </Pressable>
+          )}
         </View>
 
         {/* Brew Method Filters */}
@@ -299,7 +305,6 @@ export default function BrewLogs({navigation, route}: any) {
           )}
         </View>
         
-
       </ScrollView>
     </SafeAreaView>
   );

@@ -33,32 +33,15 @@ export default function Dashboard({navigation}: any) {
 
       //Set coffee data into their variables for easy access
 
-      if (coffeeJsonValue !== null){
-        const parsedCoffees = JSON.parse(coffeeJsonValue);
+      const parsedCoffees = coffeeJsonValue === null ? [] : JSON.parse(coffeeJsonValue);
+      const parsedGrinders = grinderJsonValue === null ? [] : JSON.parse(grinderJsonValue);
+      const parsedBrewLogs = brewLogsJsonValue === null ? [] : JSON.parse(brewLogsJsonValue);
 
-        if (parsedCoffees.length > 0){
-          coffees.push(...parsedCoffees);
-          console.log("Success!", parsedCoffees, coffees);
-        } 
-      }
+      coffees.splice(0, coffees.length, ...parsedCoffees);
+      grinders.splice(0, grinders.length, ...parsedGrinders);
+      brewLogs.splice(0, brewLogs.length, ...parsedBrewLogs);
 
-      if (grinderJsonValue !== null){
-        const parsedGrinders = JSON.parse(grinderJsonValue);
-
-        if (parsedGrinders.length > 0){
-          grinders.push(...parsedGrinders);
-          console.log("Success!", parsedGrinders, grinders);
-        } 
-      }
-
-      if (brewLogsJsonValue !== null){
-        const parsedBrewLogs = JSON.parse(brewLogsJsonValue);
-
-        if (parsedBrewLogs.length > 0){
-          brewLogs.push(...parsedBrewLogs);
-          console.log("Success!", parsedBrewLogs, brewLogs);
-        }
-      }
+      console.log("Loaded saved coffee data.", parsedCoffees, parsedGrinders, parsedBrewLogs);
 
 
     } catch (e){

@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
-import { View, Text, StyleSheet, Button, TextInput} from 'react-native';
+import { View, Text, StyleSheet, Button, TextInput, ScrollView} from 'react-native';
 import { Grinder } from './AddGrinder';
-import { styles } from '../styles';
+import { coffeeStyles, styles } from '../styles';
 import CustomButton from '../components/CustomButton';
 import AppText from '../components/AppText';
+import BrewInput from '../components/BrewInput';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function EditGrinder({navigation, route}: any) {
     const {grinderToEdit, grindersArr, setGrinderArr} = route.params;
@@ -36,22 +38,37 @@ export default function EditGrinder({navigation, route}: any) {
     };
   
     return (
-    <View style={styles.container}>
+        <SafeAreaView style={coffeeStyles.container}>
+            <ScrollView style={coffeeStyles.scrollContent}>
 
-        <AppText>Grinder Name</AppText>
-        <TextInput value={grinderName} onChangeText={setGrinderName} placeholder='Enter grinder name...' />
+                <View style={coffeeStyles.header}>
 
-        <AppText></AppText>
+                    <Text style={coffeeStyles.title}>Add Grinder</Text>
+                    <Text style={coffeeStyles.subtitle}>Add a grinder to your log</Text>
 
-        <AppText>Notes</AppText>
-        <TextInput value={notes} onChangeText={setNotes} placeholder='Enter any notes...' />
+                </View>
 
-        {grinderName !== "" ? (
-        <CustomButton title='Save Grinder' onPress={handleGrinderEdit}/>
-        ) : (
-            <AppText>Please enter a grinder name</AppText>
-        )}
+                <View style={coffeeStyles.divider}/>
 
-    </View>
-  );
+                <View style={coffeeStyles.form}>
+                    <View style={coffeeStyles.inputGroup}>
+                        <BrewInput label='Grinder Name' value={grinderName} onChange={setGrinderName} placeholder='Enter grinder name...'/>
+                    </View>
+                </View>
+
+                <View style={coffeeStyles.inputGroup}>
+                    <BrewInput label='Notes' value={notes} onChange={setNotes} placeholder='Enter any notes...'/>
+                </View>
+
+            {grinderName !== "" ? (
+                <View style={{justifyContent: "center", alignItems: "center"}}>
+                    <CustomButton title='Save Grinder' onPress={handleGrinderEdit}/>
+                </View>
+            ) : (
+                <AppText style={{textAlign: "center"}}>Please enter a grinder name</AppText>
+            )}
+
+            </ScrollView>
+        </SafeAreaView>
+    );
 }
